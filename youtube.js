@@ -20,7 +20,7 @@ async function ensureInPlaylist(page, videoId, title) {
     await page.locator('ytcp-video-metadata-playlists ytcp-text-dropdown-trigger').first().click();
     await page.waitForTimeout(2500);
     const popup = page.locator('ytcp-playlist-dialog');
-    const cb = popup.locator('li.row', { hasText: PLAYLIST }).locator('ytcp-checkbox, #checkbox').first();
+    const cb = popup.locator('li.row, div.row', { hasText: PLAYLIST }).locator('ytcp-checkbox, #checkbox').first();
     return { popup, cb, ticked: (await cb.getAttribute('aria-checked')) === 'true' };
   };
   let { popup, cb, ticked } = await openDialog();
@@ -45,7 +45,7 @@ async function addToPlaylist(page, d, name) {
   await d.locator('ytcp-video-metadata-playlists ytcp-text-dropdown-trigger').first().click();
   await page.waitForTimeout(2500);
   const popup = page.locator('ytcp-playlist-dialog');
-  const row = popup.locator('li.row', { hasText: name }).first();
+  const row = popup.locator('li.row, div.row', { hasText: name }).first();
   if (!(await row.count())) throw new Error(`playlist "${name}" not found in the list`);
   // The tick box and the Done button only react to real mouse clicks at their position.
   const cb = row.locator('ytcp-checkbox, #checkbox').first();
